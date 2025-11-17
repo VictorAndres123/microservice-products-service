@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: products-service
+  profiles:
+    active: dev
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5436/products_service_db
+    username: products_user
+    password: products_password
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8002
+  servlet:
+    context-path: /products
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.restaurant: DEBUG
