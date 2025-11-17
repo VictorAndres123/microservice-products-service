@@ -3,6 +3,7 @@ package com.restaurant.products.entity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Builder.Default;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -28,13 +29,16 @@ public class Product {
     @Column(nullable = false)
     private BigDecimal price;
 
+    @Column(columnDefinition = "TEXT")
     private String imageUrl;
 
+    @Default
     @Column(nullable = false)
     private Boolean available = true;
 
     private Long categoryId;
 
+    @Default
     @Column(nullable = false)
     private Integer quantity = 0;
 }
